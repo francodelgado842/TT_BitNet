@@ -1,56 +1,55 @@
-# Tiny Tapeout project information
+# Tiny Tapeout project information (formato de Tiny Tapeout, yaml_version 6).
+# Completen title, author y description. No cambien tiles, top_module ni clock_hz.
 project:
-  title: "EMG MAV y umbrales ajustables"
-  author: "Franco Delgado"
-  discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
-  description:  "Un canal ADC digital de 12 bits; MAV de 64 muestras, offset y umbrales ajustables"      # One line description of what your project does
-  language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
-  clock_hz:     1000000       # Clock frequency in Hz (or 0 if not applicable)
+  title:        "Acelerador BitNet ternario 64-32-10"
+  author:       "Rozas, Pacheco y Delgado"
+  discord:      ""
+  description:  "Clasifica dígitos de 8×8 con una red 64-32-10 de pesos ternarios cargados desde el host."
+  language:     "Verilog"
+  clock_hz:     25000000
 
-  # How many tiles your design occupies? A single tile is about 167x108 uM.
-  tiles: "1x1"          # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 6x2 or 8x2
+  # Tamaño del tile (fijo para este proyecto).
+  tiles: "2x2"
 
-  # Your top module name must start with "tt_um_". Make it unique by including your github username:
-  top_module:  "tt_um_example"
+  # Top del diseño (fijo para este proyecto).
+  top_module:  "tt_um_vlsi26_bitnet"
 
-  # List your project's source files here.
-  # Source files must be in ./src and you must list each source file separately, one per line.
-  # Don't forget to also update `PROJECT_SOURCES` in test/Makefile.
+  # Archivos de src/, uno por línea. Si agregan un archivo, agréguenlo aquí:
+  # el flujo (proyecto lint/sim/synth/...) lee esta lista.
   source_files:
-    - "project.v"
+    - "tt_um_vlsi26_bitnet.v"
 
-# The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
-# This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
+# Pines (para la hoja de datos de Tiny Tapeout). No agreguen ni borren pines.
 pinout:
   # Inputs
-  ui[0]: "DATA_IN[0]"
-  ui[1]: "DATA_IN[1]"
-  ui[2]: "DATA_IN[2]"
-  ui[3]: "DATA_IN[3]"
-  ui[4]: "DATA_IN[4]"
-  ui[5]: "DATA_IN[5]"
-  ui[6]: "DATA_IN[6]"
-  ui[7]: "DATA_IN[7]"
+  ui[0]: "D[0]"
+  ui[1]: "D[1]"
+  ui[2]: "D[2]"
+  ui[3]: "D[3]"
+  ui[4]: "D[4]"
+  ui[5]: "D[5]"
+  ui[6]: "D[6]"
+  ui[7]: "D[7]"
 
   # Outputs
-  uo[0]: "DATA_OUT[0]"
-  uo[1]: "DATA_OUT[1]"
-  uo[2]: "DATA_OUT[2]"
-  uo[3]: "DATA_OUT[3]"
-  uo[4]: "DATA_OUT[4]"
-  uo[5]: "DATA_OUT[5]"
-  uo[6]: "DATA_OUT[6]"
-  uo[7]: "DATA_OUT[7]"
+  uo[0]: "RESULT[0] / SEG_A"
+  uo[1]: "RESULT[1] / SEG_B"
+  uo[2]: "RESULT[2] / SEG_C"
+  uo[3]: "RESULT[3] / SEG_D"
+  uo[4]: "RESULT[4] / SEG_E"
+  uo[5]: "RESULT[5] / SEG_F"
+  uo[6]: "RESULT[6] / SEG_G"
+  uo[7]: "RESULT[7] / ERR"
 
   # Bidirectional pins
-  uio[0]: "WRITE"
-  uio[1]: "CMD"
-  uio[2]: "VIEW[0]"
-  uio[3]: "VIEW[1]"
-  uio[4]: "BYTE_SELECT"
-  uio[5]: "ACTIVE"
-  uio[6]: "RESULT_TOGGLE"
-  uio[7]: "ACK_TOGGLE"
+  uio[0]: "CMD[0] (in)"
+  uio[1]: "CMD[1] (in)"
+  uio[2]: "CMD[2] (in)"
+  uio[3]: "CMD[3] (in)"
+  uio[4]: "STB (in)"
+  uio[5]: "ERR (out)"
+  uio[6]: "VALID (out)"
+  uio[7]: "BUSY (out)"
 
 # Do not change!
 yaml_version: 6

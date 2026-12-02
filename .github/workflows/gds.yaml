@@ -18,6 +18,28 @@ jobs:
         with:
           pdk: sky130A
 
+      - name: Report physical area and timing
+        shell: bash
+        run: |
+          set -o pipefail
+          python scripts/physical_report.py tt_submission | tee physical-report.md
+          cat physical-report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload BitNet layout and reports
+        uses: actions/upload-artifact@v7
+        with:
+          name: bitnet-layout-2x2-25mhz
+          if-no-files-found: error
+          path: |
+            physical-report.md
+            gds_render.png
+            tt_submission/*.gds
+            tt_submission/*.oas
+            tt_submission/*.lef
+            tt_submission/resolved.json
+            tt_submission/stats/metrics.csv
+            tt_submission/stats/synthesis-stats.txt
+
   precheck:
     needs: gds
     runs-on: ubuntu-24.04
@@ -39,6 +61,7 @@ jobs:
 
   viewer:
     needs: gds
+    if: ${{ vars.ENABLE_TT_PAGES == 'true' }}
     runs-on: ubuntu-24.04
     permissions:
       pages: write      # to deploy to Pages
